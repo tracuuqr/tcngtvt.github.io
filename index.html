@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>NGÀY SÁT HẠCH 26/12/2026</title>
+<style>
+ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;max-width:680px;margin:20px auto;padding:15px;background:#f0f2f5}
+ .container{background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+ h2{text-align:center;color:#1a73e8;margin-bottom:20px;text-transform:uppercase;font-size:20px}
+ .form-group{margin-bottom:15px}
+ input{width:100%;padding:14px;box-sizing:border-box;border:2px solid #dadce0;border-radius:8px;font-size:16px;outline:none}
+ input:focus{border-color:#1a73e8}
+ button{width:100%;padding:14px;background:#1a73e8;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:16px;font-weight:bold;text-transform:uppercase}
+ button:hover{background:#1557b0}
+ #resultCard{margin-top:25px;border:1px solid #dadce0;border-radius:8px;display:none;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+ .card-body{display:flex;flex-direction:row;padding:20px;align-items:center;justify-content:space-between;gap:15px}
+ @media (max-width:500px){.card-body{flex-direction:column;align-items:stretch}.qr-section{border-left:none!important;border-top:2px dashed #e8eaed;padding-left:0!important;padding-top:20px;min-width:100%!important}}
+ .info-section{flex:1;font-size:15px;color:#3c4043;line-height:1.8}
+ .info-section p{margin:6px 0}
+ .qr-section{display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:2px dashed #e8eaed;padding-left:20px;min-width:170px}
+ .qr-name{font-size:14px;font-weight:bold;margin-bottom:2px;text-align:center;color:#202124;text-transform:uppercase}
+ .qr-cccd{font-size:12px;color:#5f6368;margin-bottom:6px;text-align:center}
+ .qr-warning{font-size:11px;color:#d93025;font-weight:bold;text-align:center;margin-bottom:10px;max-width:170px;line-height:1.4}
+ .qr-item{text-align:center;margin-bottom:10px;font-size:13px;color:#3c4043}
+ .qr-image-style{width:140px;height:140px;object-fit:contain;display:block;margin:0 auto 4px;padding:6px;background:#fff;border:1px solid #ddd;border-radius:4px}
+ .alert-info{margin-top:20px;padding:12px;background:#e8f0fe;color:#1a73e8;border:1px solid #d2e3fc;border-radius:8px;display:none;text-align:center;font-weight:500}
+ .alert-error{margin-top:20px;padding:12px;background:#fce8e6;color:#c5221f;border:1px solid #fad2cf;border-radius:8px;display:none;text-align:center;font-weight:500}
+</style>
+</head>
+<body>
+<div class="container">
+ <h2>NGÀY SÁT HẠCH 26/12/2026</h2>
+ <div class="form-group"><input type="text" id="cccdInput" inputmode="numeric" maxlength="12" placeholder="Nhập số căn cước công dân để tra cứu..."></div>
+ <button id="btnTim" onclick="traCuuThongTin()">TÌM KIẾM THÔNG TIN</button>
+ <div id="statusAlert" class="alert-info">Đang tra cứu...</div>
+ <div id="errorAlert" class="alert-error"></div>
+ <div id="resultCard"><div class="card-body">
+  <div class="info-section">
+   <p><strong>Họ tên thí sinh:</strong> <span id="txtHoTen"></span></p>
+   <p><strong>Ngày sinh:</strong> <span id="txtNgaySinh"></span></p>
+   <p><strong>Số căn cước:</strong> <span id="txtCCCD"></span></p>
+   <p><strong>Hạng GPLX:</strong> <span id="txtGPLX"></span></p>
+   <p id="dongNoiDung"><strong>Nội dung sát hạch:</strong> <span id="txtNoiDung" style="color:#d93025;text-decoration:underline;text-underline-offset:3px"></span></p>
+   <p><strong>Số tiền:</strong> <span id="txtSoTien"></span> VNĐ</p>
+  </div>
+  <div class="qr-section">
+   <div class="qr-name" id="qrName"></div>
+   <div class="qr-cccd">CCCD: <span id="qrCccdText"></span></div>
+   <div class="qr-warning">Hãy nhìn kỹ đúng tên và căn cước của mình mới đóng tiền</div>
+   <div id="qrContainer"></div>
+  </div>
+ </div></div>
+</div>
+<script>
+ // Dữ liệu mỗi thí sinh nằm ở file riêng, tên file = mã băm của số CCCD.
+ // Phải nhập đúng CCCD mới tính ra được tên file -> không ai tải được cả danh sách.
+ var MUOI = "526508abe6230a3d", LAP = 30000;
+ // Hạn tra cứu: quá thời điểm này trang không tra được nữa (tool cũng hẹn giờ xóa hẳn dữ liệu).
+ var HET_HAN = 1797143855122, HET_HAN_CHU = "13:37 ngày 13/12/2026";
+ function daHetHan() { return HET_HAN > 0 && Date.now() > HET_HAN; }
+ window.addEventListener("load", function () {
+   var err = document.getElementById("errorAlert");
+   if (daHetHan()) {
+     err.innerHTML = "Đã hết thời hạn tra cứu mã QR (hạn đến " + HET_HAN_CHU + ").";
+     err.style.display = "block";
+     var o = document.getElementById("cccdInput"); if (o) o.disabled = true;
+   } else if (HET_HAN > 0) {
+     var h = document.createElement("div");
+     h.style.cssText = "margin:8px 0;padding:8px;border-radius:6px;background:#fff4e5;color:#8a4b00;text-align:center;font-weight:bold";
+     h.innerText = "Hạn tra cứu và đóng tiền: đến " + HET_HAN_CHU;
+     err.parentNode.insertBefore(h, err);
+   }
+ });
+ async function maBam(cccd) {
+   var enc = new TextEncoder();
+   var key = await crypto.subtle.importKey("raw", enc.encode(cccd), "PBKDF2", false, ["deriveBits"]);
+   var bits = await crypto.subtle.deriveBits({name: "PBKDF2", salt: enc.encode(MUOI), iterations: LAP, hash: "SHA-256"}, key, 128);
+   return Array.from(new Uint8Array(bits)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+ }
+ function dinhDangTien(x) { return Number(x || 0).toLocaleString("vi-VN"); }
+ async function traCuuThongTin() {
+   var card = document.getElementById("resultCard"), err = document.getElementById("errorAlert"),
+       st = document.getElementById("statusAlert");
+   card.style.display = "none"; err.style.display = "none";
+   if (daHetHan()) { err.innerHTML = "Đã hết thời hạn tra cứu mã QR (hạn đến " + HET_HAN_CHU + ")."; err.style.display = "block"; return; }
+   var cccd = document.getElementById("cccdInput").value.replace(/\s+/g, "");
+   if (!/^\d{12}$/.test(cccd)) { err.innerHTML = "Vui lòng nhập đủ 12 số căn cước công dân!"; err.style.display = "block"; return; }
+   st.style.display = "block";
+   try {
+     var k = await maBam(cccd), v = Date.now();
+     var r = await fetch("d/" + k + ".json?v=" + v);
+     st.style.display = "none";
+     if (!r.ok) { err.innerHTML = "Không tìm thấy thông tin trùng khớp với số căn cước này!"; err.style.display = "block"; return; }
+     var ts = await r.json();
+     document.getElementById("txtHoTen").innerText = ts.hoTen;
+     document.getElementById("txtNgaySinh").innerText = ts.ngaySinh;
+     document.getElementById("txtCCCD").innerText = cccd;
+     document.getElementById("txtGPLX").innerText = ts.hang;
+     document.getElementById("txtNoiDung").innerText = ts.noiDung || "";
+     document.getElementById("dongNoiDung").style.display = ts.noiDung ? "" : "none";
+     document.getElementById("txtSoTien").innerText = dinhDangTien(ts.tong);
+     document.getElementById("qrName").innerText = ts.hoTen;
+     document.getElementById("qrCccdText").innerText = cccd;
+     var h = "";
+     ts.qr.forEach(function (q, i) {
+       h += '<div class="qr-item"><img src="q/' + q.anh + '?v=' + v + '" class="qr-image-style" alt="Mã QR">'
+          + (ts.qr.length > 1 ? "Mã " + (i + 1) + (q.mon ? " – " + q.mon : "") + ": " + dinhDangTien(q.tien) + " đ"
+             : ("Mã Môn 1" + (q.mon ? " – " + q.mon : "") + ": " + dinhDangTien(q.tien) + " đ")) + "</div>";
+     });
+     document.getElementById("qrContainer").innerHTML = h;
+     card.style.display = "block";
+   } catch (e) {
+     console.error(e); st.style.display = "none";
+     err.innerHTML = "Không tra cứu được. Vui lòng thử lại sau."; err.style.display = "block";
+   }
+ }
+ document.getElementById("cccdInput").addEventListener("keydown", function (e) { if (e.key === "Enter") traCuuThongTin(); });
+</script>
+</body>
+</html>
